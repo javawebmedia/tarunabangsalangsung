@@ -8,6 +8,7 @@ use App\Http\Controllers\TestingController;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\Admin\DasborController;
 use App\Http\Controllers\Admin\UserController;
+use App\Http\Controllers\Admin\AkunController;
 // end panggil controller
 
 // Route::get('/', function () {
@@ -34,7 +35,7 @@ Route::get('ganti-password/{id}', [LoginController::class, 'gantiPassword']);
 Route::post('proses-ganti-password', [LoginController::class, 'prosesGantiPassword']);
 
 // admin
-Route::prefix('admin')->group(function() {
+Route::middleware(['checklogin'])->prefix('admin')->group(function() {
     // dasbor
     Route::get('dasbor', [DasborController::class, 'index']);
     // user
@@ -43,4 +44,7 @@ Route::prefix('admin')->group(function() {
     Route::get('user/edit/{id}', [UserController::class, 'edit']);
     Route::post('user/proses-edit', [UserController::class, 'prosesEdit']);
     Route::get('user/delete/{id}', [UserController::class, 'delete']);
+    // akun
+    Route::get('akun', [AkunController::class, 'index']);
+    Route::post('akun/proses-edit', [AkunController::class, 'prosesEdit']);
 });

@@ -114,3 +114,14 @@
                 <div class="card">
                   
                   <div class="card-body" style="min-height: 500px;">
+
+                    @if ($errors->any())
+                        <div class="alert alert-danger">
+                            <strong>Terdapat kesalahan pada form:</strong>
+                            <ul class="mb-0 mt-2">
+                                @foreach ($errors->all() as $error)
+                                    <li>{{ $error }}</li>
+                                @endforeach
+                            </ul>
+                        </div>
+                    @endif
