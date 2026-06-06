@@ -52,8 +52,7 @@ class LoginController extends Controller
             ]);
             return redirect()->to('admin/dasbor')->with('sukses','Login Berhasil');
         }else{
-            return redirect()->to('login')->with('warning',
-                    'Username atau password salah!');
+            return redirect()->to('login')->with('warning','Username atau password salah!');
         }
     }
 
