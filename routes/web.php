@@ -9,6 +9,7 @@ use App\Http\Controllers\LoginController;
 use App\Http\Controllers\Admin\DasborController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\AkunController;
+use App\Http\Controllers\Admin\PintuParkirController;
 // end panggil controller
 
 // Route::get('/', function () {
@@ -38,12 +39,21 @@ Route::post('proses-ganti-password', [LoginController::class, 'prosesGantiPasswo
 Route::middleware(['checklogin'])->prefix('admin')->group(function() {
     // dasbor
     Route::get('dasbor', [DasborController::class, 'index']);
+    
     // user
     Route::get('user', [UserController::class, 'index']);
     Route::post('user/proses-tambah', [UserController::class, 'prosesTambah']);
     Route::get('user/edit/{id}', [UserController::class, 'edit']);
     Route::post('user/proses-edit', [UserController::class, 'prosesEdit']);
     Route::get('user/delete/{id}', [UserController::class, 'delete']);
+
+    // pintu-parkir
+    Route::get('pintu-parkir', [PintuParkirController::class, 'index']);
+    Route::post('pintu-parkir/proses-tambah', [PintuParkirController::class, 'prosesTambah']);
+    Route::get('pintu-parkir/edit/{id}', [PintuParkirController::class, 'edit']);
+    Route::post('pintu-parkir/proses-edit', [PintuParkirController::class, 'prosesEdit']);
+    Route::get('pintu-parkir/delete/{id}', [PintuParkirController::class, 'delete']);
+
     // akun
     Route::get('akun', [AkunController::class, 'index']);
     Route::post('akun/proses-edit', [AkunController::class, 'prosesEdit']);
